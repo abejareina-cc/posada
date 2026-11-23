@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fin de año en la Colmena</title>
+<meta name="description" content="Abeja Reina · Colmena Creativa te invita a cerrar el año: Posada, Intercambio y Queen B Awards.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#431613">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tienes una invitación de la Colmena">
+<meta property="og:description" content="Abre el sobre: tres invitaciones para cerrar el año con Abeja Reina.">
+<meta property="og:url" content="https://posada.abejareinacc.com/">
+<meta property="og:image" content="https://posada.abejareinacc.com/img/portada.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ms+Madi&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Figtree:wght@400;700&display=swap">
+<style>
+/* Layout: una sola columna centrada (máx. 640px). Etapa 1, el sobre sellado solo en escena.
+   Etapa 2, la carta y una lista de tres pills (Primera, Segunda, Tercera invitación) en orden de fecha.
+   Cada pill despliega debajo su invitación completa; se abren y cierran de forma independiente. */
+:root{
+  --fondo:#431613;
+  --vino:#66241f;
+  --vino-claro:#7a2f29;
+  --crema:#f6e8cf;
+  --oro:#e2c996;
+  --papel:#fbf3e4;
+  --tinta:#2b1513;
+  --quemado:#9b2d20;
+  --linea:rgba(226,201,150,.5);
+  --f-script:"Ms Madi","Snell Roundhand","Apple Chancery",cursive;
+  --f-serif:"Lora",Georgia,"Times New Roman",serif;
+  --f-sans:"Figtree",-apple-system,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{height:100%}
+body{margin:0;min-height:100%;background:var(--fondo);color:var(--crema);font-family:var(--f-sans);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%}
+h1,h2,h3,h4,p{margin:0}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
+.carta :focus-visible{outline-color:var(--quemado)}
+
+.marca{font-size:12px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--oro);padding-left:.32em}
+.destello{position:absolute;color:var(--oro)}
+
+/* ---------- Etapa 1 · el sobre ---------- */
+.escena{display:flex;flex-direction:column;align-items:center;gap:28px;padding:56px 20px 64px;background:radial-gradient(120% 80% at 50% 38%,var(--vino) 0%,var(--fondo) 72%);transition:opacity .5s ease}
+.escena .para{font-family:var(--f-script);font-size:clamp(46px,11vw,72px);line-height:1;color:var(--crema);margin-top:28px;margin-bottom:clamp(40px,12vw,96px);transition:opacity .3s ease;text-align:center}
+.sobre{position:relative;width:min(100%,520px);aspect-ratio:3/2;perspective:1400px}
+.sobre .capa{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.capa-fondo{z-index:0}
+.carta-mini{position:absolute;left:7%;right:7%;top:8%;height:88%;z-index:1;background:var(--papel);border-radius:2px;display:flex;justify-content:center;padding-top:9%;font-family:var(--f-script);font-size:clamp(34px,9vw,54px);line-height:1;color:var(--quemado);transition:transform .85s cubic-bezier(.2,.7,.2,1) .9s}
+.capa-bolsa{z-index:2}
+.solapa{position:absolute;inset:0;z-index:3;transform-origin:50% 0;transition:transform .75s cubic-bezier(.5,0,.2,1) .3s,z-index 0s linear .7s}
+.solapa svg{display:block;width:100%;height:100%;overflow:visible}
+.sello{position:absolute;left:50%;top:59.5%;width:clamp(78px,21%,104px);aspect-ratio:1;transform:translate(-50%,-50%);z-index:4;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;filter:drop-shadow(0 4px 5px rgba(0,0,0,.4));transition:transform .2s ease}
+.sello:hover{transform:translate(-50%,-50%) scale(1.05)}
+.sello::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:1px solid var(--oro);opacity:0;animation:latido 2.4s ease-out infinite}
+.sello .mitad{position:absolute;inset:0}
+.sello .mitad svg{display:block;width:100%;height:100%}
+.sello .izq{clip-path:polygon(0 0,53% 0,46% 22%,56% 41%,45% 60%,54% 80%,48% 100%,0 100%)}
+.sello .der{clip-path:polygon(53% 0,100% 0,100% 100%,48% 100%,54% 80%,45% 60%,56% 41%,46% 22%)}
+.sello .izq,.sello .der{opacity:0}
+@keyframes rompeIzq{from{opacity:1;transform:none}to{opacity:0;transform:translate(-16px,8px) rotate(-14deg)}}
+@keyframes rompeDer{from{opacity:1;transform:none}to{opacity:0;transform:translate(16px,8px) rotate(14deg)}}
+@keyframes latido{0%{transform:scale(.9);opacity:.7}70%,100%{transform:scale(1.25);opacity:0}}
+.pista{font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--oro);padding-left:.3em;transition:opacity .3s ease}
+
+.abriendo .para,.abriendo .pista{opacity:0}
+.abriendo .sello{pointer-events:none}
+.abriendo .sello::after{animation:none}
+.abriendo .sello .entero{opacity:0}
+.abriendo .sello .izq{animation:rompeIzq .5s ease forwards}
+.abriendo .sello .der{animation:rompeDer .5s ease forwards}
+.abriendo .solapa{transform:rotateX(180deg);z-index:0}
+.abriendo .carta-mini{transform:translateY(-60%)}
+.escena.fuera{opacity:0}
+
+/* Estado de la página: cerrada muestra solo el sobre; abierta, solo el contenido */
+.js:not(.abierta) .contenido{display:none}
+.abierta .escena{display:none}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.contenido.entra > *{animation:entra .7s ease both}
+.contenido.entra > *:nth-child(2){animation-delay:.12s}
+.contenido.entra > *:nth-child(3){animation-delay:.24s}
+
+/* ---------- Etapa 2 · carta y tarjetas ---------- */
+.contenido{display:flex;flex-direction:column;align-items:center;gap:48px;padding:40px 16px 72px}
+.contenido > *{width:min(100%,640px)}
+.cabecera{text-align:center}
+
+.carta{color-scheme:light;background:var(--papel);color:var(--tinta);padding:clamp(28px,7vw,56px);border-radius:3px;box-shadow:0 18px 40px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:18px}
+.carta h1{font-family:var(--f-script);font-weight:400;font-size:clamp(46px,11vw,72px);line-height:1;color:var(--quemado);text-wrap:balance;margin-bottom:6px}
+.carta p.txt{font-family:var(--f-serif);font-size:18px;line-height:1.65;max-width:56ch}
+.carta p.entrada{font-style:italic;font-size:clamp(19px,4.6vw,22px);line-height:1.45;color:var(--quemado)}
+.firma{font-family:var(--f-script);font-size:clamp(40px,9vw,52px);line-height:1.1;color:var(--quemado);margin-top:4px}
+.despedida{font-family:var(--f-serif);font-style:italic;font-size:18px}
+
+.titulo-seccion{display:flex;align-items:center;gap:16px;font-size:12px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--oro)}
+.titulo-seccion::before,.titulo-seccion::after{content:"";flex:1;height:1px;background:var(--linea)}
+
+.intro-inv{display:flex;flex-direction:column;gap:12px;text-align:center;margin-bottom:-22px}
+.nota{font-family:var(--f-serif);font-style:italic;font-size:16px;color:var(--crema);opacity:.85}
+
+/* Lista de invitaciones: cada pill es un botón que despliega su tarjeta */
+.tarjetas{display:flex;flex-direction:column;gap:14px}
+.inv{scroll-margin:16px}
+.inv-titulo{font:inherit}
+.pill{appearance:none;width:100%;min-height:64px;display:flex;align-items:center;gap:14px;padding:10px 26px 10px 18px;border:1px solid var(--linea);border-radius:999px;background:var(--vino);color:var(--crema);text-align:left;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.22);transition:border-color .25s ease,background-color .25s ease}
+.pill:hover{border-color:var(--oro);background:var(--vino-claro)}
+.pill-hex{flex:none;width:30px;height:30px;color:var(--oro)}
+.pill-txt{flex:1;font-size:13px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--oro)}
+.pill-mas{flex:none;position:relative;width:16px;height:16px}
+.pill-mas::before,.pill-mas::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;margin-top:-.75px;background:var(--oro);transition:transform .35s ease}
+.pill-mas::after{transform:rotate(90deg)}
+.is-abierta .pill{border-color:var(--oro)}
+.is-abierta .pill-mas::after{transform:rotate(0deg)}
+@media (max-width:380px){.pill{padding:10px 20px 10px 14px;gap:10px}.pill-txt{font-size:12px;letter-spacing:.18em}}
+
+.panel{display:grid;grid-template-rows:1fr}
+.panel-in{min-height:0;overflow:hidden}
+.panel-in > .tarjeta{margin:14px 0 26px}
+.tarjeta{border-radius:4px;overflow:hidden;box-shadow:0 22px 28px -22px rgba(0,0,0,.6)}
+.js .panel{transition:grid-template-rows .6s cubic-bezier(.2,.7,.2,1),visibility 0s linear .6s}
+.js .panel .tarjeta{transition:opacity .5s ease .08s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.js .inv:not(.is-abierta) .panel{grid-template-rows:0fr;visibility:hidden}
+.js .inv:not(.is-abierta) .tarjeta{opacity:0;transform:translateY(-10px)}
+.js .is-abierta .panel{transition:grid-template-rows .6s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.portada{position:relative;background:var(--vino);color:var(--crema);text-align:center;padding:44px 28px 40px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.portada::before{content:"";position:absolute;inset:12px;border:1px solid var(--linea);pointer-events:none}
+.nombre-evento{position:relative;font-family:var(--f-script);font-weight:400;font-size:clamp(60px,15vw,104px);line-height:1;color:var(--crema);padding:0 .25em;text-wrap:balance}
+.nombre-evento.largo{font-size:clamp(46px,11.5vw,84px)}
+.nombre-evento .destello.a{width:.26em;height:.26em;top:.02em;right:-.08em}
+.nombre-evento .destello.b{width:.12em;height:.12em;top:.36em;right:-.24em}
+.sub{font-family:var(--f-serif);font-style:italic;font-weight:500;font-size:20px;letter-spacing:.04em;text-transform:uppercase;margin-top:-6px}
+.desc{max-width:42ch;font-size:17px;line-height:1.45;text-wrap:balance;margin-top:8px}
+.fecha{font-size:clamp(17px,4.4vw,22px);font-weight:700;letter-spacing:.22em;text-wrap:balance;text-transform:uppercase;color:var(--oro);padding-left:.24em;margin-top:12px}
+.hora{font-size:16px;letter-spacing:.08em;text-transform:uppercase}
+.lugar{display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px}
+.lugar svg{flex:none;color:var(--oro)}
+
+.detalle{font-family:var(--f-serif);font-style:italic;font-size:17px;line-height:1.45;text-wrap:balance}
+.enlace{appearance:none;background:none;border:0;padding:0;font-family:var(--f-sans);font-size:14px;font-weight:700;color:var(--quemado);text-decoration:underline;cursor:pointer;min-height:44px}
+
+/* Invitación ilustrada: la ilustración (proporción 4:5) va anclada abajo como línea dorada y enmarca el texto,
+   igual que en el diseño original de la posada. En pantallas angostas la tarjeta crece hacia arriba
+   para que el texto no pise la escena. Las medidas en cqw siguen el ancho de la tarjeta. */
+.tarjeta{container-type:inline-size}
+/* La escena de la alberca empieza al 57% del alto de la ilustración: se reserva ese tramo inferior
+   para que la tarjeta crezca con el texto y nunca lo encime sobre el dibujo. */
+.portada.con-ilus{display:block;padding:8cqw 0 57cqw;min-height:125cqw}
+.portada.con-ilus::before{display:none}
+.portada.con-ilus .ilus{position:absolute;left:0;right:0;bottom:0;height:125cqw;background:var(--oro);pointer-events:none;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.ilus-posada{-webkit-mask-image:url("./img/posada.png");mask-image:url("./img/posada.png")}
+.portada.con-ilus .texto{position:relative;width:58cqw;margin-inline:auto;display:flex;flex-direction:column;align-items:center;gap:2.2cqw}
+.con-ilus .nombre-evento{font-size:clamp(60px,19.4cqw,124px);white-space:nowrap;padding:0}
+.con-ilus .sub{font-size:clamp(13px,3cqw,20px);margin-top:-1.6cqw}
+.con-ilus .desc{font-size:clamp(14.5px,2.6cqw,17px);margin-top:1cqw;max-width:none}
+.con-ilus .fecha{font-size:clamp(13px,4.2cqw,21px);margin-top:1.6cqw}
+.con-ilus .hora{font-size:clamp(13px,2.3cqw,16px)}
+.con-ilus .lugar{font-size:clamp(13.5px,2.4cqw,16px)}
+/* Variante "al pie": la escena ocupa solo la franja baja de la tarjeta (recortes de 1122x750) y el texto
+   va completo arriba; el espacio inferior reservado evita que el texto pise el dibujo en cualquier ancho. */
+.portada.con-ilus.al-pie{min-height:0;padding-bottom:67cqw}
+.portada.con-ilus.al-pie .ilus{height:66.84cqw}
+.ilus-awards{-webkit-mask-image:url("./img/awards-oficina.png");mask-image:url("./img/awards-oficina.png")}
+.ilus-intercambio{-webkit-mask-image:url("./img/intercambio.png");mask-image:url("./img/intercambio.png")}
+.portada.con-ilus.al-pie .texto{width:86cqw}
+.con-ilus.al-pie .nombre-evento{font-size:clamp(44px,13cqw,86px)}
+.con-ilus.al-pie .desc{max-width:42ch}
+.con-ilus .detalle{font-size:clamp(14px,2.5cqw,17px)}
+.detalle span{display:block}
+.con-ilus:not(.al-pie) .detalle{font-size:clamp(13.5px,2.5cqw,16px);margin-top:1cqw}
+.boton-linea{appearance:none;display:none;align-items:center;justify-content:center;min-height:44px;padding:0 24px;margin-top:1.2cqw;border:1px solid var(--oro);border-radius:999px;background:transparent;color:var(--oro);font-family:var(--f-sans);font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:background-color .25s ease,color .25s ease}
+.js .boton-linea,a.boton-linea{display:inline-flex}
+a.boton-linea{text-decoration:none}
+.boton-linea:hover{background:var(--oro);color:var(--vino)}
+
+/* Galería del lugar: diálogo modal con una tira de fotos que se desliza de lado (scroll-snap).
+   El ancho se limita también por el alto de la ventana para que la foto completa quepa sin scroll. */
+.galeria{border:0;padding:0;background:transparent;color:var(--crema);max-width:none;max-height:none;overflow:visible;width:max(280px,min(100vw - 24px,860px,(100vh - 250px)*1.5 + 56px));width:max(280px,min(100vw - 24px,860px,(100dvh - 250px)*1.5 + 56px))}
+.galeria::backdrop{background:rgba(24,7,6,.84)}
+html:has(.galeria[open]){overflow:hidden}
+.gal-caja{background:var(--vino);border:1px solid var(--linea);border-radius:6px;padding:clamp(16px,3.5vw,28px);display:flex;flex-direction:column;gap:14px;box-shadow:0 30px 80px rgba(0,0,0,.5);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto}
+.gal-cab{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.gal-sobre{font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--oro)}
+.gal-titulo{font-family:var(--f-script);font-weight:400;font-size:clamp(38px,8vw,54px);line-height:1;color:var(--crema);margin-top:6px}
+.gal-cerrar{appearance:none;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--linea);background:transparent;color:var(--oro);cursor:pointer;display:grid;place-items:center;transition:border-color .25s ease}
+.gal-cerrar:hover{border-color:var(--oro)}
+.gal-cerrar svg,.gal-nav svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gal-marco{position:relative}
+.gal-tira{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:4px}
+.gal-tira::-webkit-scrollbar{display:none}
+.gal-foto{flex:0 0 100%;margin:0;scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;gap:10px}
+.gal-foto img{display:block;width:100%;height:auto;aspect-ratio:1024/683;object-fit:cover;border-radius:4px;background:var(--fondo)}
+.gal-foto figcaption{font-family:var(--f-serif);font-style:italic;font-size:16px;line-height:1.4;text-align:center}
+.gal-nav{appearance:none;position:absolute;top:calc((100% - 32px)/2);transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(246,232,207,.7);background:rgba(67,22,19,.72);color:var(--crema);cursor:pointer;display:grid;place-items:center;transition:opacity .25s ease,background-color .25s ease}
+.gal-nav:hover{background:rgba(67,22,19,.92)}
+.gal-nav.ant{left:10px}
+.gal-nav.sig{right:10px}
+.gal-nav[disabled]{opacity:0;pointer-events:none}
+.gal-cuenta{font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--oro);text-align:center}
+
+.pie{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.pie .enlace{color:var(--oro)}
+.pie .marca{font-size:clamp(9.5px,2.75vw,12px);letter-spacing:.26em;white-space:nowrap}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add("js");try{if(localStorage.getItem("ar-sobre-abierto")==="1")document.documentElement.classList.add("abierta")}catch(e){}</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="cera" cx="38%" cy="30%" r="78%">
+      <stop offset="0" stop-color="#f6e6bf"/><stop offset=".5" stop-color="#dcbd7d"/><stop offset="1" stop-color="#a98946"/>
+    </radialGradient>
+    <clipPath id="abejaAbdomen"><path d="M60 57C68.5 57 72.5 65 71.2 73.5 70 81.5 65 88.5 60 93.5 55 88.5 50 81.5 48.8 73.5 47.5 65 51.5 57 60 57Z"/></clipPath>
+    <symbol id="abeja" viewBox="0 0 120 120">
+      <path d="M54 47.5C47 35.5 33 30.5 27.5 37.5 22.5 44 31 54.5 53.5 52.5Z"/>
+      <path d="M66 47.5C73 35.5 87 30.5 92.5 37.5 97.5 44 89 54.5 66.5 52.5Z"/>
+      <path d="M52.5 54.8C43 54.3 33 60 34.5 67.5 36 74.5 46 70.5 50.2 62.5"/>
+      <path d="M67.5 54.8C77 54.3 87 60 85.5 67.5 84 74.5 74 70.5 69.8 62.5"/>
+      <path d="M51 49.8C44 45.3 37.5 42.3 32.5 41.3M69 49.8C76 45.3 82.5 42.3 87.5 41.3" stroke-width="1.3"/>
+      <path d="M57.2 32.5C56.5 27.5 53.5 24.5 49.5 24.8M62.8 32.5C63.5 27.5 66.5 24.5 70.5 24.8"/>
+      <circle cx="60" cy="37" r="5.2" fill="currentColor"/>
+      <ellipse cx="60" cy="49.5" rx="7.4" ry="7" fill="currentColor"/>
+      <path d="M60 57C68.5 57 72.5 65 71.2 73.5 70 81.5 65 88.5 60 93.5 55 88.5 50 81.5 48.8 73.5 47.5 65 51.5 57 60 57Z"/>
+      <g clip-path="url(#abejaAbdomen)" fill="currentColor" stroke="none">
+        <path d="M44 63Q60 68 76 63V69Q60 74 44 69Z"/>
+        <path d="M44 75.5Q60 80.5 76 75.5V81.2Q60 86.2 44 81.2Z"/>
+        <path d="M50 87.5Q60 90.5 70 87.5V96H50Z"/>
+      </g>
+    </symbol>
+    <symbol id="lacre" viewBox="0 0 120 120">
+      <path d="M60 5C79 3 98 13 109 31c10 17 9 41-1 58-10 16-29 28-48 26-19 2-39-9-49-26C2 72 3 47 13 31 23 14 42 4 60 5Z" fill="url(#cera)"/>
+      <circle cx="60.8" cy="60.9" r="43" fill="none" stroke="#f9ecc9" stroke-width="1.4" opacity=".55"/>
+      <circle cx="60" cy="60" r="43" fill="none" stroke="#7a5f2b" stroke-width="1.6" opacity=".8"/>
+      <g transform="translate(.8 .9)" fill="none" stroke="#f9ecc9" color="#f9ecc9" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" opacity=".6"><use href="#abeja"/></g>
+      <g fill="none" stroke="#73581f" color="#73581f" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><use href="#abeja"/></g>
+    </symbol>
+    <symbol id="destello" viewBox="0 0 24 24"><path d="M12 0 13.6 10.4 24 12 13.6 13.6 12 24 10.4 13.6 0 12 10.4 10.4Z" fill="currentColor"/></symbol>
+    <symbol id="pin" viewBox="0 0 22 28"><path d="M11 27S2 16.5 2 10.5C2 5.5 6 1.5 11 1.5s9 4 9 9C20 16.5 11 27 11 27Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="11" cy="10.5" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ Etapa 1 · sobre sellado ============ -->
+<section class="escena" id="escena" aria-label="Sobre sellado">
+  <p class="marca">Abeja Reina · Colmena Creativa</p>
+  <p class="para">Para ti</p>
+  <div class="sobre">
+    <svg class="capa capa-fondo" viewBox="0 0 600 400" aria-hidden="true">
+      <rect x="1" y="1" width="598" height="398" fill="#531c18" stroke="#e2c996" stroke-width="2" stroke-linejoin="round"/>
+    </svg>
+    <div class="carta-mini" aria-hidden="true">Gracias</div>
+    <svg class="capa capa-bolsa" viewBox="0 0 600 400" aria-hidden="true">
+      <polygon points="1,1 300,206 599,1 599,399 1,399" fill="#66241f" stroke="#e2c996" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M1 399 300 206 599 399" fill="none" stroke="#e2c996" stroke-width="1.4" opacity=".55"/>
+    </svg>
+    <div class="solapa" aria-hidden="true">
+      <svg viewBox="0 0 600 400"><polygon points="1,1 599,1 300,238" fill="#73302a" stroke="#e2c996" stroke-width="2" stroke-linejoin="round"/></svg>
+    </div>
+    <button class="sello" id="sello" type="button" aria-label="Romper el sello y abrir el sobre">
+      <span class="mitad entero"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#lacre"/></svg></span>
+      <span class="mitad izq"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#lacre"/></svg></span>
+      <span class="mitad der"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#lacre"/></svg></span>
+    </button>
+  </div>
+  <p class="pista">Toca el sello para abrir</p>
+</section>
+
+<!-- ============ Etapa 2 · carta e invitaciones ============ -->
+<main class="contenido" id="contenido">
+  <header class="cabecera"><p class="marca">Abeja Reina · Colmena Creativa</p></header>
+
+  <article class="carta" aria-labelledby="cartaTitulo">
+    <h1 id="cartaTitulo">Querida abeja,</h1>
+    <p class="txt entrada">Gracias por cada esfuerzo, cada sonrisa y cada proyecto.</p>
+    <p class="txt">Este año la Colmena tiene muchas razones para celebrar. Una es que estás aquí hoy. Otra, que cumplimos diez años, y eso solo fue posible gracias a la dedicación de todas las abejas que han sido parte de nuestra historia.</p>
+    <p class="txt">Han sido diez años llenos de retos, aprendizajes, reinvenciones y, sobre todo, de muchas primeras veces.</p>
+    <p class="txt">Por eso te invitamos a cerrar el año en Colmena con tres primeras veces más. Porque de eso se trata la vida: de vivir experiencias que nos llenen de emoción y de compartirlas con las personas que nos importan.</p>
+    <p class="despedida">Con cariño,</p>
+    <p class="firma">Pao &amp; Ana Pau</p>
+  </article>
+
+  <div class="intro-inv">
+    <h2 class="titulo-seccion">Tus tres invitaciones</h2>
+    <p class="nota">Toca cada una para abrirla</p>
+  </div>
+
+  <div class="tarjetas" id="invitaciones">
+
+    <!-- ---- Posada ---- -->
+    <div class="inv">
+      <h3 class="inv-titulo"><button class="pill" type="button" id="b-posada" aria-expanded="true" aria-controls="p-posada">
+        <svg class="pill-hex" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2.5 27.7,9.25 27.7,22.75 16,29.5 4.3,22.75 4.3,9.25" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><text x="16" y="21" text-anchor="middle" font-family="Lora,Georgia,serif" font-size="14" font-weight="500" fill="currentColor">1</text></svg>
+        <span class="pill-txt">Primera invitación</span>
+        <span class="pill-mas" aria-hidden="true"></span>
+      </button></h3>
+      <div class="panel" id="p-posada" role="region" aria-labelledby="b-posada"><div class="panel-in">
+      <div class="tarjeta">
+      <div class="portada con-ilus">
+        <div class="ilus ilus-posada" role="img" aria-label="Ilustración en línea de mujeres nadando y descansando junto a una alberca con fuente y palmeras"></div>
+        <div class="texto">
+        <h4 class="nombre-evento" id="t-posada">Posada
+          <svg class="destello a" aria-hidden="true"><use href="#destello"/></svg>
+          <svg class="destello b" aria-hidden="true"><use href="#destello"/></svg>
+        </h4>
+        <p class="sub">Colmena Creativa</p>
+        <p class="desc">Por primera vez la posada sale de la ciudad: un día completo en un pueblito de Yucatán para celebrar, desconectar para conectar y disfrutar sin prisa.</p>
+        <p class="fecha">03 de diciembre</p>
+        <p class="hora">7:30 am a 6:00 pm</p>
+        <p class="lugar"><svg width="18" height="23" aria-hidden="true"><use href="#pin"/></svg>Casa Yaxunah · Yucatán</p>
+        <p class="detalle">Todo está incluido: transporte, comida y actividades.<span>Tú solo preocúpate por divertirte.</span></p>
+        <button class="boton-linea" type="button" id="verLugar" aria-haspopup="dialog">Ver el lugar</button>
+        </div>
+      </div>
+      </div>
+      </div></div>
+    </div>
+
+    <!-- ---- Intercambio ---- -->
+    <div class="inv">
+      <h3 class="inv-titulo"><button class="pill" type="button" id="b-intercambio" aria-expanded="true" aria-controls="p-intercambio">
+        <svg class="pill-hex" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2.5 27.7,9.25 27.7,22.75 16,29.5 4.3,22.75 4.3,9.25" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><text x="16" y="21" text-anchor="middle" font-family="Lora,Georgia,serif" font-size="14" font-weight="500" fill="currentColor">2</text></svg>
+        <span class="pill-txt">Segunda invitación</span>
+        <span class="pill-mas" aria-hidden="true"></span>
+      </button></h3>
+      <div class="panel" id="p-intercambio" role="region" aria-labelledby="b-intercambio"><div class="panel-in">
+      <div class="tarjeta">
+      <div class="portada con-ilus al-pie">
+        <div class="ilus ilus-intercambio" role="img" aria-label="Ilustración en línea de una videollamada en un monitor: dos personas se entregan un regalo de una ventana a otra mientras cuatro más celebran"></div>
+        <div class="texto">
+        <h4 class="nombre-evento" id="t-intercambio">Intercambio
+          <svg class="destello a" aria-hidden="true"><use href="#destello"/></svg>
+          <svg class="destello b" aria-hidden="true"><use href="#destello"/></svg>
+        </h4>
+        <p class="sub">Colmena Creativa</p>
+        <p class="desc">Por primera vez el intercambio es híbrido: una parte de la Colmena reunida en persona y otra conectada en línea, para que participen todas las abejas. Regístrate en Elfster para entrar al sorteo.</p>
+        <p class="fecha">Jueves 17 de diciembre</p>
+        <p class="hora">10:00 am a 12:00 pm</p>
+        <p class="lugar"><svg width="18" height="23" aria-hidden="true"><use href="#pin"/></svg>Presencial y en línea · detalles antes del evento</p>
+        <p class="detalle">Regalo de $300 · Registro hasta el viernes 27 de noviembre</p>
+        <a class="boton-linea" href="https://www.elfster.com/gift-exchanges/0e34c4d2-9708-4c2d-b12f-d09b32c5d8aa/?join=mguz" target="_blank" rel="noopener">Regístrate en Elfster</a>
+        </div>
+      </div>
+      </div>
+      </div></div>
+    </div>
+
+    <!-- ---- Queen B Awards ---- -->
+    <div class="inv">
+      <h3 class="inv-titulo"><button class="pill" type="button" id="b-awards" aria-expanded="true" aria-controls="p-awards">
+        <svg class="pill-hex" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2.5 27.7,9.25 27.7,22.75 16,29.5 4.3,22.75 4.3,9.25" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><text x="16" y="21" text-anchor="middle" font-family="Lora,Georgia,serif" font-size="14" font-weight="500" fill="currentColor">3</text></svg>
+        <span class="pill-txt">Tercera invitación</span>
+        <span class="pill-mas" aria-hidden="true"></span>
+      </button></h3>
+      <div class="panel" id="p-awards" role="region" aria-labelledby="b-awards"><div class="panel-in">
+      <div class="tarjeta">
+      <div class="portada con-ilus al-pie">
+        <div class="ilus ilus-awards" role="img" aria-label="Ilustración en línea de cuatro mujeres con medallas que celebran en la oficina; una levanta un trofeo y dos personas aplauden al fondo"></div>
+        <div class="texto">
+        <h4 class="nombre-evento" id="t-awards">Queen B Awards
+          <svg class="destello a" aria-hidden="true"><use href="#destello"/></svg>
+          <svg class="destello b" aria-hidden="true"><use href="#destello"/></svg>
+        </h4>
+        <p class="sub">Colmena Creativa</p>
+        <p class="desc">Los Queen B Awards reconocen lo que cada abeja aportó este año, con los votos de la propia Colmena. Por primera vez la ceremonia es 100% en línea, para que nadie se quede fuera.</p>
+        <p class="fecha">Martes 22 de diciembre</p>
+        <p class="hora">10:00 am a 12:00 pm</p>
+        <p class="lugar"><svg width="18" height="23" aria-hidden="true"><use href="#pin"/></svg>En línea · la liga llega antes del evento</p>
+        <a class="boton-linea" href="https://docs.google.com/forms/d/e/1FAIpQLSfiGA-CqtDdxo0NB7OVDvUXXHkV5U-ZS8cj7_UkBAqJFFjGFw/viewform" target="_blank" rel="noopener">Vota aquí</a>
+        </div>
+      </div>
+      </div>
+      </div></div>
+    </div>
+  </div>
+
+  <footer class="pie">
+    <button class="enlace" type="button" id="resellar">Volver a sellar el sobre</button>
+    <p class="marca">Abeja Reina · Colmena Creativa · 2026</p>
+  </footer>
+</main>
+
+<dialog class="galeria" id="galeria" aria-labelledby="galTitulo">
+  <div class="gal-caja">
+    <div class="gal-cab">
+      <div>
+        <p class="gal-sobre">La posada será aquí</p>
+        <h2 class="gal-titulo" id="galTitulo">Casa Yaxunah</h2>
+      </div>
+      <button class="gal-cerrar" type="button" id="galCerrar" aria-label="Cerrar las fotos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+    </div>
+    <div class="gal-marco">
+      <div class="gal-tira" id="galTira" tabindex="0" role="group" aria-label="Fotos de Casa Yaxunah">
+        <figure class="gal-foto"><img data-src="./img/lugar/alberca.webp" width="1024" height="683" decoding="async" alt="Vista aérea de la alberca de Casa Yaxunah, rodeada de selva, con una palapa y camastros de madera"><figcaption>La alberca, entre la selva</figcaption></figure>
+        <figure class="gal-foto"><img data-src="./img/lugar/camastros.webp" width="1024" height="683" decoding="async" alt="Dos camastros de madera bajo una pérgola rústica, entre plantas tropicales"><figcaption>Camastros a la sombra</figcaption></figure>
+        <figure class="gal-foto"><img data-src="./img/lugar/jardin.webp" width="1024" height="683" decoding="async" alt="Sillas de madera alrededor de una mesa pequeña, a la sombra de un árbol grande"><figcaption>El jardín</figcaption></figure>
+        <figure class="gal-foto"><img data-src="./img/lugar/letrero.webp" width="1024" height="683" decoding="async" alt="Letrero de madera con el nombre Casa Yaxunah sobre un muro de piedra"><figcaption>Casa Yaxunah, Yucatán</figcaption></figure>
+      </div>
+      <button class="gal-nav ant" type="button" id="galAnt" aria-label="Foto anterior"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button>
+      <button class="gal-nav sig" type="button" id="galSig" aria-label="Foto siguiente"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
+    </div>
+    <p class="gal-cuenta" id="galCuenta" aria-live="polite">1 de 4</p>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const raiz = document.documentElement;
+  const sinMovimiento = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- El sobre ---------- */
+  const escena = $("#escena"), contenido = $("#contenido");
+  function recordar(abierto) { try { abierto ? localStorage.setItem("ar-sobre-abierto", "1") : localStorage.removeItem("ar-sobre-abierto"); } catch (e) {} }
+  function mostrarContenido() {
+    raiz.classList.add("abierta");
+    escena.classList.remove("abriendo", "fuera");
+    contenido.classList.add("entra");
+    window.scrollTo(0, 0);
+    recordar(true);
+    const t = $("#cartaTitulo"); if (t) { t.setAttribute("tabindex", "-1"); t.focus({ preventScroll: true }); }
+  }
+  $("#sello").addEventListener("click", () => {
+    if (sinMovimiento) { mostrarContenido(); return; }
+    escena.classList.add("abriendo");
+    setTimeout(() => escena.classList.add("fuera"), 1900);
+    setTimeout(mostrarContenido, 2400);
+  });
+  /* ---------- Las tres invitaciones ---------- */
+  // Cada pill abre y cierra su invitación. Empiezan cerradas; al abrir una, la página la acerca a la vista.
+  const invs = Array.from(document.querySelectorAll(".inv"));
+  function ponInv(inv, abrir) {
+    inv.classList.toggle("is-abierta", abrir);
+    $(".pill", inv).setAttribute("aria-expanded", String(abrir));
+  }
+  function acercar(inv) {
+    setTimeout(() => {
+      if (!inv.classList.contains("is-abierta")) return;
+      const r = inv.getBoundingClientRect(), alto = window.innerHeight, margen = 16;
+      let delta = 0;
+      if (r.height + margen * 2 > alto) delta = r.top - margen;
+      else if (r.bottom + margen > alto) delta = r.bottom + margen - alto;
+      if (delta > 4) window.scrollBy({ top: delta, behavior: sinMovimiento ? "auto" : "smooth" });
+    }, sinMovimiento ? 0 : 640);
+  }
+  invs.forEach(inv => {
+    ponInv(inv, false);
+    $(".pill", inv).addEventListener("click", () => {
+      const abrir = !inv.classList.contains("is-abierta");
+      ponInv(inv, abrir);
+      if (abrir) acercar(inv);
+    });
+  });
+
+  /* ---------- Fotos del lugar ---------- */
+  // El botón de la Posada abre un diálogo con cuatro fotos. Se cargan hasta la primera vez que se abre,
+  // así no pesan en la carga de la invitación. Se pasan con las flechas, el teclado o deslizando.
+  const gal = $("#galeria"), verLugar = $("#verLugar");
+  if (gal && verLugar && typeof gal.showModal === "function") {
+    const tira = $("#galTira"), fotos = Array.from(tira.children);
+    const ant = $("#galAnt"), sig = $("#galSig"), cuenta = $("#galCuenta");
+    let actual = 0, enMovimiento = 0;
+    const pinta = () => {
+      ant.disabled = actual === 0;
+      sig.disabled = actual === fotos.length - 1;
+      cuenta.textContent = (actual + 1) + " de " + fotos.length;
+    };
+    const ir = (i, suave) => {
+      actual = Math.max(0, Math.min(fotos.length - 1, i));
+      enMovimiento = Date.now() + 600;
+      tira.scrollTo({ left: actual * tira.clientWidth, behavior: suave && !sinMovimiento ? "smooth" : "auto" });
+      pinta();
+    };
+    tira.addEventListener("scroll", () => {
+      if (Date.now() < enMovimiento) return;
+      const i = Math.round(tira.scrollLeft / Math.max(1, tira.clientWidth));
+      if (i !== actual) { actual = i; pinta(); }
+    }, { passive: true });
+    ant.addEventListener("click", () => ir(actual - 1, true));
+    sig.addEventListener("click", () => ir(actual + 1, true));
+    gal.addEventListener("keydown", e => {
+      if (e.key === "ArrowLeft") { e.preventDefault(); ir(actual - 1, true); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); ir(actual + 1, true); }
+    });
+    verLugar.addEventListener("click", () => {
+      fotos.forEach(f => { const img = $("img", f); if (img && !img.getAttribute("src")) img.src = img.dataset.src; });
+      gal.showModal();
+      ir(0, false);
+    });
+    $("#galCerrar").addEventListener("click", () => gal.close());
+    gal.addEventListener("click", e => { if (e.target === gal) gal.close(); });
+  } else if (verLugar) {
+    verLugar.hidden = true;
+  }
+
+  $("#resellar").addEventListener("click", () => {
+    invs.forEach(inv => ponInv(inv, false));
+    recordar(false);
+    contenido.classList.remove("entra");
+    raiz.classList.remove("abierta");
+    window.scrollTo(0, 0);
+    $("#sello").focus({ preventScroll: true });
+  });
+
+  /* ---------- Nombre en el sobre ---------- */
+  // La página es solo invitación: no guarda datos ni depende de ningún servicio externo.
+})();
+</script>
+</body>
+</html>
